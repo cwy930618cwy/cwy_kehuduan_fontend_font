@@ -1,0 +1,11 @@
+import BaseRequest from '@/utils/request'
+import { HOSTS } from '@/constants/index'
+
+/** {{FILE_DESC}} */
+class {{pascalCase FILE_NAME}}Service extends BaseRequest {
+	constructor() {
+		super({ hostKey: HOSTS.TARO_API_BASE })
+	}
+}
+
+export default new {{pascalCase FILE_NAME}}Service()

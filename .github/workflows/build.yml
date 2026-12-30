@@ -1,0 +1,21 @@
+name: 构建 CWY 客户端
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: npm install -g pnpm@8.9.2
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm build:h5
+      - run: pnpm test:h5
+      - run: pnpm build:weapp

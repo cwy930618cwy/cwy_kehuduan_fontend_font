@@ -1,0 +1,16 @@
+@import './shared/styles/var.scss';
+
+page {
+	background: #fff;
+	color: $baseFontColor;
+	font-size: $baseFontSize;
+}
+
+.login-page,
+.index {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	padding-bottom: env(safe-area-inset-bottom);
+}
