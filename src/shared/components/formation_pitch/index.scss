@@ -1,0 +1,202 @@
+.football-pitch {
+	$line: rgba(222, 255, 228, 0.47);
+	$chalk: 2px solid $line;
+	margin: 0 14px;
+	padding: 14px;
+	border-radius: 22px;
+	color: #fff;
+	background:
+		repeating-linear-gradient(180deg, transparent 0, transparent 96px, rgba(12, 83, 53, 0.12) 96px, rgba(12, 83, 53, 0.12) 192px),
+		linear-gradient(110deg, #16744c, #22965c 49%, #127047);
+	.pitch-boundary {
+		border: $chalk;
+		position: relative;
+		overflow: hidden;
+	}
+	.pitch-half {
+		display: flex;
+		position: relative;
+		flex-direction: column;
+		padding-top: 12px;
+	}
+	.pitch-box,
+	.pitch-goal,
+	.pitch-arc,
+	.pitch-circle {
+		box-sizing: border-box;
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		border: $chalk;
+		pointer-events: none;
+	}
+	.pitch-box {
+		top: 0;
+		width: 56%;
+		height: 126px;
+		border-top: 0;
+	}
+	.pitch-goal {
+		top: 0;
+		width: 50%;
+		height: 50px;
+		border-top: 0;
+	}
+	.pitch-arc {
+		top: 100%;
+		width: 118px;
+		height: 36px;
+		border-top: 0;
+		border-radius: 0 0 100px 100px;
+	}
+	.pitch-middle {
+		position: relative;
+		border-top: $chalk;
+	}
+	.pitch-circle {
+		height: 172px;
+		width: 172px;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		&:after {
+			content: '';
+			width: 10px;
+			height: 10px;
+			border-radius: 50%;
+			background: #bcdfc6;
+		}
+	}
+	.pitch-line,
+	.pitch-label {
+		display: flex;
+		align-items: center;
+		position: relative;
+		z-index: 1;
+	}
+	.pitch-line {
+		height: 124px;
+		justify-content: space-evenly;
+	}
+	.pitch-slot {
+		flex: 1;
+		min-width: 0;
+		max-width: 39%;
+		text-align: center;
+	}
+	.pitch-player {
+		cursor: pointer;
+		&:active {
+			opacity: 0.75;
+		}
+	}
+	.pitch-portrait {
+		position: relative;
+		width: 72px;
+		margin: 0 auto;
+	}
+	.player-avatar,
+	.vacancy {
+		width: 72px;
+		height: 72px;
+		box-sizing: border-box;
+		border: 4px solid #cbebff;
+		background: #e3f3ff;
+		color: #12446b;
+		box-shadow: 0 3px 9px rgba(0, 32, 23, 0.32);
+		font-size: 27px;
+	}
+	.vacancy {
+		margin: 0 auto;
+		border-radius: 50%;
+		line-height: 64px;
+		border: 2px dashed $line;
+		color: $line;
+		background: rgba(0, 0, 0, 0.06);
+		box-shadow: none;
+	}
+	.pitch-number {
+		position: absolute;
+		bottom: -2px;
+		right: -10px;
+		min-width: 24px;
+		padding: 1px 4px;
+		border-radius: 16px;
+		font-size: 18px;
+		line-height: 26px;
+		font-weight: bold;
+		background: #12446b;
+		border: 2px solid #fff;
+	}
+	.pitch-team,
+	.pitch-name {
+		text-overflow: ellipsis;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+	.pitch-name {
+		margin: 5px 2px 0;
+		font-size: 22px;
+		font-weight: 600;
+		line-height: 30px;
+		text-shadow: 0 2px 5px #0b4831;
+	}
+	.pitch-label {
+		padding: 0 18px;
+		height: 64px;
+		font-size: 25px;
+		font-weight: 600;
+		text-shadow: 0 1px 4px #085436;
+	}
+	.team-mark {
+		flex-shrink: 0;
+		height: 24px;
+		width: 7px;
+		border-radius: 4px;
+		background: #cbebff;
+		margin-right: 12px;
+	}
+	.pitch-team {
+		max-width: 42%;
+	}
+	.pitch-code {
+		margin-left: 14px;
+		font-variant-numeric: tabular-nums;
+	}
+	.pitch-source {
+		font-size: 21px;
+		margin-left: auto;
+		font-weight: 500;
+	}
+	.pitch-missing {
+		text-align: center;
+		padding: 160px 0 90px;
+		font-size: 24px;
+	}
+	.away {
+		flex-direction: column-reverse;
+		padding: 0 0 12px;
+		.pitch-line {
+			flex-direction: row-reverse;
+		}
+		.pitch-box {
+			top: auto;
+			bottom: 0;
+			transform: translateX(-50%) rotate(180deg);
+		}
+		.player-avatar {
+			background: #fff0da;
+			border-color: #ffda98;
+			color: #633d11;
+		}
+		.pitch-number {
+			background: #87450a;
+		}
+		.team-mark {
+			background: #ffda98;
+		}
+	}
+}

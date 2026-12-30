@@ -3,6 +3,7 @@ import { useRouter } from '@tarojs/taro'
 import React, { useCallback, useState } from 'react'
 
 import FootballScore from '@/components/football_score'
+import FormationPitch from '@/components/formation_pitch'
 import PageContainer from '@/components/page_container'
 import PlayerAvatar from '@/components/player_avatar'
 import footballService from '@/services/root/football.service'
@@ -30,6 +31,7 @@ const Match = (): JSX.Element => {
 	const { params } = useRouter()
 	const matchId = Number(params.matchId)
 	const [away, setAway] = useState(false)
+	const [listView, setListView] = useState(false)
 	const request = useCallback(async () => {
 		if (!Number.isSafeInteger(matchId) || matchId <= 0) {
 			throw new Error('比赛编号无效')
@@ -37,6 +39,7 @@ const Match = (): JSX.Element => {
 		return footballService.getMatch(matchId)
 	}, [matchId])
 	const { data: match, error, retry } = useArchiveDetail(request)
+	const canShowPitch = match?.homeFormation && match.awayFormation && match.lineup.some(p => p.starter)
 	const players =
 		match?.lineup.filter(p => p.teamId === (away ? match.awayTeamId : match.homeTeamId)) || []
 
@@ -71,6 +74,61 @@ const Match = (): JSX.Element => {
 						<FootballScore match={match} />
 						{match.stadium && <View className='match-meta'>{match.stadium}</View>}
 					</View>
+					<View className='lineup-panel'>
+						<View className='lineup-heading'>
+							<Text>双方阵容</Text>
+							{canShowPitch && (
+								<View className='lineup-tabs'>
+									{['阵型图', '名单'].map((title, i) => (
+										<View
+											key={title}
+											className={'lineup-tab' + (listView === Boolean(i) ? ' active' : '')}
+											onClick={() => setListView(Boolean(i))}
+										>
+											{title}
+										</View>
+									))}
+								</View>
+							)}
+						</View>
+						{canShowPitch && !listView ? (
+							<FormationPitch
+								match={match}
+								onPlayer={openPlayer}
+							/>
+						) : (
+							<View className='squad-list'>
+								<View className='team-switch'>
+									{[match.homeName, match.awayName].map((name, i) => (
+										<View
+											key={i}
+											className={'team-choice' + (away === Boolean(i) ? ' active' : '')}
+											onClick={() => setAway(Boolean(i))}
+										>
+											{name}
+										</View>
+									))}
+								</View>
+								{players.length === 0 && <View className='archive-notice'>该队阵容待补充</View>}
+								{players.map(player => (
+									<View
+										className='roster-row'
+										key={player.playerId}
+										onClick={() => openPlayer(player.playerId)}
+									>
+										<PlayerAvatar player={player} />
+										<View className='roster-name'>{player.name}</View>
+										<View className='roster-role'>
+											{[player.starter ? '首发' : '替补', player.positionName]
+												.filter(Boolean)
+												.join(' · ')}
+										</View>
+										<View className='arrow-right' />
+									</View>
+								))}
+							</View>
+						)}
+					</View>
 					{match.summary && (
 						<View className='archive-section'>
 							<View className='section-title'>比赛经过</View>
@@ -85,37 +143,6 @@ const Match = (): JSX.Element => {
 								))}
 						</View>
 					)}
-					<View className='archive-section'>
-						<View className='section-title'>双方阵容</View>
-						<View className='team-switch'>
-							{[match.homeName, match.awayName].map((name, i) => (
-								<View
-									key={i}
-									className={'team-choice' + (away === Boolean(i) ? ' active' : '')}
-									onClick={() => setAway(Boolean(i))}
-								>
-									{name}
-								</View>
-							))}
-						</View>
-						{players.length === 0 && <View className='archive-notice'>该队阵容待补充</View>}
-						{players.map(player => (
-							<View
-								className='roster-row'
-								key={player.playerId}
-								onClick={() => openPlayer(player.playerId)}
-							>
-								<PlayerAvatar player={player} />
-								<View className='roster-name'>{player.name}</View>
-								<View className='roster-role'>
-									{[player.starter ? '首发' : '替补', player.positionName]
-										.filter(Boolean)
-										.join(' · ')}
-								</View>
-								<View className='arrow-right' />
-							</View>
-						))}
-					</View>
 				</>
 			)}
 		</PageContainer>

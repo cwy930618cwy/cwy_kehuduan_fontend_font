@@ -28,9 +28,17 @@ export interface Appearance {
 	positionName: string | null
 }
 
+export interface Formation {
+	code: string
+	source: 'recorded' | 'inferred' | 'default'
+	rows: (number | null)[][]
+}
+
 export interface MatchDetail extends Fixture {
 	summary: string | null
 	lineup: Appearance[]
+	homeFormation?: Formation
+	awayFormation?: Formation
 }
 
 export interface PlayerDetail extends Appearance {

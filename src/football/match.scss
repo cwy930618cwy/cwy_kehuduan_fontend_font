@@ -1,4 +1,40 @@
 .football-match-page {
+	.lineup-panel {
+		margin-top: 16px;
+		background: white;
+		padding-bottom: 16px;
+	}
+	.lineup-heading,
+	.lineup-tabs {
+		display: flex;
+		align-items: center;
+	}
+	.lineup-heading {
+		justify-content: space-between;
+		padding: 22px 28px;
+		font-size: 31px;
+		font-weight: 650;
+	}
+	.lineup-tabs {
+		background: #eef3f1;
+		border-radius: 14px;
+		padding: 5px;
+	}
+	.lineup-tab {
+		padding: 12px 24px;
+		font-size: 24px;
+		color: #506660;
+		font-weight: 550;
+		cursor: pointer;
+		&.active {
+			color: white;
+			background: #09654f;
+			border-radius: 11px;
+		}
+	}
+	.squad-list {
+		padding: 0 30px;
+	}
 	.match-header {
 		text-align: center;
 		background: white;

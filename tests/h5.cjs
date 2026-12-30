@@ -67,7 +67,20 @@ const dom = new JSDOM(fs.readFileSync('dist/h5/index.html', 'utf8'), {
 				const found = query.get('year') === '1930' && query.get('competition') === '世界杯'
 				const responses = {
 					[matchesPath]: { total: found ? 1 : 0, records: found ? [fixture] : [] },
-					[matchesPath + '/13']: { ...fixture, lineup: [scorer] },
+					[matchesPath + '/13']: {
+						...fixture,
+						lineup: [scorer, { ...scorer, playerId: 24, name: '替补球员', starter: false }],
+						homeFormation: {
+							code: '4-4-2',
+							source: 'default',
+							rows: [[null], Array(4).fill(null), [23, null, null, null], [null, null]],
+						},
+						awayFormation: {
+							code: '4-4-2',
+							source: 'default',
+							rows: [[null], Array(4).fill(null), Array(4).fill(null), [null, null]],
+						},
+					},
 					[matchesPath + '/13/players/23']: {
 						...scorer,
 						avatar: 'https://img.example.com/football/players/23/avatar-v1.jpg',
@@ -146,9 +159,17 @@ async function wait(q) {
 	await wait('.empty-mark')
 	await click('.competition:first-child')
 	await click('.match-card')
+	await wait('.pitch-player')
+	assert.equal(page.querySelectorAll('.pitch-player').length, 1)
+	assert.equal($('.pitch-source').textContent, '示意阵型')
+	assert.equal($('.pitch-code').textContent, '4-4-2')
+	assert.equal($('.pitch-missing').textContent, '首发名单待补充')
+	await click('.lineup-tab:last-child')
 	const photo = await wait('.roster-row .avatar-photo')
+	assert.equal(page.querySelectorAll('.roster-row').length, 2)
 	assert.equal(photo.getAttribute('src'), (process.env.TARO_APP_API || '/prod-api') + scorer.avatar)
-	await click('.roster-row .player-avatar')
+	await click('.lineup-tab:first-child')
+	await click('.pitch-player .player-avatar')
 	await wait('.player-bio')
 	const portrait = await wait('.player-header .avatar-photo')
 	assert.equal(portrait.getAttribute('src'), 'https://img.example.com' + scorer.avatar)
