@@ -1,13 +1,12 @@
-import { Button, Checkbox } from '@nutui/nutui-react-taro'
+import { Button } from '@nutui/nutui-react-taro'
 import { Input, View } from '@tarojs/components'
 import { observer } from 'mobx-react'
 import React, { useState } from 'react'
 
 import PageContainer from '@/components/page_container'
-import Constants from '@/constants/index'
 import userService from '@/services/root/user.service'
 import { useStore } from '@/store'
-import { Page, Router, toast, validator } from '@/utils'
+import { Router, toast, validator } from '@/utils'
 import { usePageShow } from '@/utils/hooks'
 
 import './index.scss'
@@ -18,13 +17,11 @@ const rules = {
 		{ test: (value: string) => value.length <= 64, errMsg: '账号最多 64 个字符' },
 	],
 	password: [{ test: validator.funcs._notEmpty, errMsg: '请输入密码' }],
-	accepted: [{ test: (value: boolean) => value, errMsg: '请先勾选隐私政策' }],
 }
 
 const Login = (): JSX.Element => {
 	const { app } = useStore()
 	const [formValues, setFormValues] = useState({ username: '', password: '' })
-	const [accepted, setAccepted] = useState(false)
 	const [register, setRegister] = useState(false)
 	const [registering, setRegistering] = useState(false)
 	const title = register ? '注册' : '登录'
@@ -44,14 +41,6 @@ const Login = (): JSX.Element => {
 		setFormValues(values => ({ ...values, password: '' }))
 	}
 
-	const openPrivacy = () => {
-		if (process.env.TARO_ENV === 'h5') {
-			window.open(Constants.PRIVACY_URL, '_blank', 'noopener,noreferrer')
-		} else {
-			Router.navigateTo({ url: '/' + Page.getRoutes().privacy })
-		}
-	}
-
 	const handleChange = (field: keyof typeof formValues, value: string) => {
 		setFormValues(values => ({ ...values, [field]: value }))
 	}
@@ -61,7 +50,7 @@ const Login = (): JSX.Element => {
 			return
 		}
 		const data = { username: formValues.username.trim(), password: formValues.password }
-		if (!validator.validate(rules, true, { ...data, accepted }).success) {
+		if (!validator.validate(rules, true, data).success) {
 			return
 		}
 
@@ -118,21 +107,6 @@ const Login = (): JSX.Element => {
 						onInput={event => handleChange('password', event.detail.value)}
 						onConfirm={handleSubmit}
 					/>
-				</View>
-				<View className='login-privacy'>
-					<Checkbox
-						checked={accepted}
-						disabled={busy}
-						onChange={setAccepted}
-					>
-						我已阅读并同意
-					</Checkbox>
-					<View
-						className='login-link'
-						onClick={openPrivacy}
-					>
-						《棋友之家隐私政策》
-					</View>
 				</View>
 				<Button
 					className='login-submit'

@@ -5,7 +5,8 @@ class Pages {
 		return {
 			home: 'index/index',
 			auth: 'login/index',
-			privacy: 'webview/index',
+			match: 'football/match',
+			player: 'football/player',
 		}
 	}
 

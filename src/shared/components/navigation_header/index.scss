@@ -53,3 +53,29 @@
 		}
 	}
 }
+
+// H5 标题栏高为 44 个 CSS 像素，点击范围与图标大小分开控制。
+#app .nav-header-content-left {
+	&-icon-group {
+		width: 88PX;
+		height: 38PX;
+		border: 0;
+		border-radius: 20PX;
+		background: #edf4f1;
+	}
+
+	&-icon {
+		box-sizing: border-box;
+		width: 44PX;
+		height: 38PX;
+		padding: 9PX 12PX;
+		filter: brightness(0.32);
+		cursor: pointer;
+	}
+
+	&-icon-divider {
+		width: 1PX;
+		height: 16PX;
+		background: #cfddd7;
+	}
+}

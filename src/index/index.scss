@@ -1,26 +1,213 @@
 @import '../shared/styles/var.scss';
 
-.index-content {
-	flex: 1;
+.season-cover {
+	position: relative;
+	height: 270px;
+	background: #074537;
+	color: white;
+	cursor: pointer;
+	.season-art {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+	}
+	.season-select {
+		position: absolute;
+		top: 60px;
+		left: 44px;
+	}
+	.season-label {
+		color: #d7e8dd;
+		font-size: 25px;
+		letter-spacing: 4px;
+	}
+	.season-year {
+		display: flex;
+		align-items: baseline;
+		font-size: 94px;
+		font-weight: 700;
+		line-height: 1.25;
+		letter-spacing: -3px;
+	}
+	.year-unit {
+		margin-left: 12px;
+		font-size: 34px;
+		font-weight: 500;
+	}
+	.year-caret {
+		width: 14px;
+		height: 14px;
+		margin-left: 28px;
+		align-self: center;
+		border-bottom: 4px solid #f6d686;
+		border-right: 4px solid #f6d686;
+		transform: rotate(45deg);
+	}
+}
+.competitions {
 	display: flex;
-	flex-direction: column;
+	justify-content: space-between;
+	padding: 0 24px;
+	background: white;
+	border-bottom: 1px solid #e4e9e7;
+	.competition {
+		cursor: pointer;
+		position: relative;
+		line-height: 100px;
+		min-width: 98px;
+		color: #586964;
+		text-align: center;
+		font-size: 29px;
+		&.selected {
+			color: #08765b;
+			font-weight: 700;
+			&:after {
+				content: '';
+				position: absolute;
+				width: 52px;
+				height: 6px;
+				background: currentColor;
+				bottom: 0;
+				left: 50%;
+				margin-left: -26px;
+				border-radius: 6px;
+			}
+		}
+	}
+}
+.archive-list {
+	flex: 1;
+	padding: 0 28px;
+}
+.date-group {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 40px 4px 22px;
+	font-weight: 600;
+	font-size: 28px;
+}
+.match-count {
+	font-weight: 400;
+	font-size: 24px;
+	color: #60736b;
+}
+.match-card {
+	padding: 32px 28px 0;
+	background: #fff;
+	border-radius: 26px;
+	box-shadow: 0 6px 24px rgba(15, 61, 46, 0.05);
+	margin-bottom: 22px;
+	cursor: pointer;
+	text-align: center;
+	&:active {
+		background: #fcfffd;
+	}
+}
+.fixture-stage {
+	font-size: 29px;
+	font-weight: 600;
+}
+.fixture-round {
+	margin-top: 12px;
+	font-size: 25px;
+	color: #677972;
+}
+.open-match {
+	border-top: 1px solid #e9eeec;
+	color: #08765b;
+	font-weight: 600;
+	font-size: 26px;
+	padding: 26px 0;
+	display: flex;
 	align-items: center;
 	justify-content: center;
-	text-align: center;
-	padding: 48px 48px 160px;
-
+}
+.empty-mark {
+	width: 68px;
+	height: 54px;
+	border: 4px solid #adbbb5;
+	border-radius: 10px;
+	margin: 0 auto 30px;
+	background: linear-gradient(transparent 20%, #adbbb5 20%, #adbbb5 28%, transparent 28%);
+}
+.index-content {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 24px;
+	color: #657970;
+	padding: 28px 20px;
 	.index-title {
-		max-width: 100%;
-		word-break: break-all;
-		font-size: 48px;
-		font-weight: 600;
-		margin-bottom: 16px;
+		max-width: 40%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
-
 	.index-detail {
-		font-size: $baseFontSize;
-		color: #686b74;
-		line-height: 1.6;
-		margin-bottom: 48px;
+		margin: 0 24px;
+	}
+	.index-login,
+	.index-logout {
+		padding: 14px 0;
+		cursor: pointer;
+	}
+}
+.year-mask {
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: $modalMaskZIndex;
+	background: rgba(4, 25, 18, 0.45);
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	.year-sheet {
+		width: 100%;
+		max-width: 750px;
+		border-radius: 36px 36px 0 0;
+		padding: 0 24px calc(24px + env(safe-area-inset-bottom));
+		box-sizing: border-box;
+		background: white;
+	}
+	.year-title {
+		position: relative;
+		font-size: 32px;
+		line-height: 110px;
+		text-align: center;
+		font-weight: 600;
+	}
+	.year-cancel {
+		position: absolute;
+		right: 12px;
+		font-size: 28px;
+		font-weight: 400;
+		color: #0a7559;
+		cursor: pointer;
+	}
+	.year-scroll {
+		height: 48vh;
+		overscroll-behavior: contain;
+	}
+	.year-options {
+		display: flex;
+		flex-wrap: wrap;
+	}
+	.year-option {
+		font-size: 30px;
+		background: #f2f6f4;
+		margin: 1%;
+		width: 23%;
+		line-height: 84px;
+		text-align: center;
+		border-radius: 14px;
+		cursor: pointer;
+	}
+	.year-option.selected {
+		background: #08664f;
+		color: white;
+		font-weight: 600;
 	}
 }

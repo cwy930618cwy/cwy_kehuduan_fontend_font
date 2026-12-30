@@ -1,9 +1,9 @@
 export default defineAppConfig({
-	entryPagePath: 'login/index',
+	entryPagePath: process.env.TARO_ENV === 'h5' ? 'index/index' : 'login/index',
 	pages: ['login/index', 'index/index'],
 	subpackages: [
 		{ root: 'default', pages: ['404'] },
-		{ root: 'webview', pages: ['index'] },
+		{ root: 'football', pages: ['match', 'player'] },
 	],
 	window: {
 		navigationStyle: 'custom',

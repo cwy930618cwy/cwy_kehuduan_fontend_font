@@ -1,5 +1,7 @@
 # CWY 客户端
 
+H5 默认打开[足球档案](http://127.0.0.1:10086/)，手机单栏布局，登录入口在页面底部。详见[手机网页说明](AI_Skliis/06_足球档案手机网页.md)。
+
 [项目文档](AI_Skliis/04_Taro模板版项目说明.md) · [本地启动与验证](AI_Skliis/00_启动客户端和验证登录.md) · [接口和代理](AI_Skliis/01_接口和代理.md)
 
 基于 [lexmin0412/taro3-react-template](https://github.com/lexmin0412/taro3-react-template/tree/d5955632ff2a083fee54ea9c535b75713de8674d) 实现，使用 Taro 3.6.32、React 18、TypeScript、NutUI 和 MobX，支持 H5 与微信小程序。
@@ -19,4 +21,4 @@
 | `pnpm build:h5`、`pnpm test:h5` | 先构建生产 H5，再用模拟响应验证页面 |
 | `pnpm build:weapp` | 输出到 `dist/weapp` |
 
-本机 Java 服务默认位于 `http://127.0.0.1:8081`。H5 开发代理在 [config/local.js](config/local.js)，微信直接请求 Java。真实注册会写入数据库。需要同时运行后台管理时可参考[三端联通操作手册](../AI_Skills/01_三端联通操作手册.md)，客户端命令以本文为准。
+本机 Java 服务默认位于 `http://127.0.0.1:8081`。H5 开发代理在 [config/local.js](config/local.js)，微信直接请求 Java。真实注册会写入数据库。需要一起启动和检查三个项目时，见[三端联通操作手册（Taro 模板版）](../AI_Skills/02_三端联通操作手册_Taro模板版.md)。

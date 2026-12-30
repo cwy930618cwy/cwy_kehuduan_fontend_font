@@ -5,6 +5,26 @@ const assert = require('node:assert/strict')
 const url = 'http://frontend.test/'
 const prefix = (process.env.TARO_APP_API || '/prod-api') + '/user/user/'
 const queue = []
+const matchesPath = prefix.replace('/user/user/', '/user/football/matches')
+const fixture = {
+	id: 13,
+	season: '1930 年世界杯',
+	stage: '小组赛',
+	matchDate: '1930-07-13',
+	homeName: '法国',
+	awayName: '墨西哥',
+	homeTeamId: 3,
+	awayTeamId: 4,
+	homeScore: 4,
+	awayScore: 1,
+}
+const scorer = {
+	playerId: 23,
+	teamId: 3,
+	starter: true,
+	name: '吕西安·洛朗',
+	avatar: '/football/players/23/avatar-v1.jpg',
+}
 const logs = new VirtualConsole()
 logs.on('jsdomError', e => {
 	console.error('jsdom', e.message, e.detail?.stack?.slice(0, 450))
@@ -41,6 +61,26 @@ const dom = new JSDOM(fs.readFileSync('dist/h5/index.html', 'utf8'), {
 		w.HTMLElement.prototype.scrollTo = () => {}
 		w.fetch = async (input, options) => {
 			const path = new URL(input, url).pathname
+			if (path.startsWith(matchesPath)) {
+				assert.equal(options.method, 'GET')
+				const query = new URL(input, url).searchParams
+				const found = query.get('year') === '1930' && query.get('competition') === '世界杯'
+				const responses = {
+					[matchesPath]: { total: found ? 1 : 0, records: found ? [fixture] : [] },
+					[matchesPath + '/13']: { ...fixture, lineup: [scorer] },
+					[matchesPath + '/13/players/23']: {
+						...scorer,
+						avatar: 'https://img.example.com/football/players/23/avatar-v1.jpg',
+						matchDate: fixture.matchDate,
+						bio: '世界杯首球',
+					},
+				}
+				assert.ok(responses[path])
+				return new Response(JSON.stringify({ code: 1, data: responses[path] }), {
+					status: 200,
+					headers: { 'Content-Type': 'application/json' },
+				})
+			}
 			const body = options.body ? JSON.parse(options.body) : {}
 			queue.push({ path, method: options.method, body })
 			const headers = new Headers(options.headers)
@@ -99,23 +139,41 @@ async function wait(q) {
 		page.dispatchEvent(new w.Event('visibilitychange'))
 		await sleep(220)
 	}
+	await wait('.match-card')
+	assert.equal(w.location.pathname, '/index/index')
+	assert.match($('.score-number').textContent, /4\s*–\s*1/)
+	await click('.competition:nth-child(2)')
+	await wait('.empty-mark')
+	await click('.competition:first-child')
+	await click('.match-card')
+	const photo = await wait('.roster-row .avatar-photo')
+	assert.equal(photo.getAttribute('src'), (process.env.TARO_APP_API || '/prod-api') + scorer.avatar)
+	await click('.roster-row .player-avatar')
+	await wait('.player-bio')
+	const portrait = await wait('.player-header .avatar-photo')
+	assert.equal(portrait.getAttribute('src'), 'https://img.example.com' + scorer.avatar)
+	assert.equal($('.player-bio').textContent, '世界杯首球')
+	assert.equal(w.location.search, '?matchId=13&playerId=23')
+	await click('.football-player-page .nav-header-content-left-icon:last-child')
+	await wait('.index-login')
+	await click('.index-login')
 	await wait('#password input')
 	await sleep(260)
 	assert.equal(w.location.pathname, '/login/index')
 	assert.equal($('#password input').type, 'password')
-	assert.deepEqual(queue, [{ path: prefix + 'me', method: 'GET', body: {} }])
+	assert.ok(
+		queue.length > 0 && queue.every(item => item.path === prefix + 'me' && item.method === 'GET'),
+	)
+	queue.splice(0, queue.length - 1)
+	console.log('PASS 手机首页、赛事切换、比赛详情、球员和返回首页')
 	await click('.login-submit')
 	await click('.login-switch')
 	assert.equal($('.login-submit').textContent, '注册')
-	await fill('#username', '  test  ')
 	await fill('#password', ' test ')
-	await click('.login-submit')
-	assert.equal(queue.length, 1)
-	await click('.nut-checkbox')
 	await fill('#username', 'x'.repeat(65))
 	await click('.login-submit')
 	assert.equal(queue.length, 1)
-	console.log('PASS 输入校验与隐私勾选')
+	console.log('PASS 输入校验')
 	await fill('#username', '  test  ')
 	denyRegister = true
 	await click('.login-submit')

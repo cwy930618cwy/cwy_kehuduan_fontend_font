@@ -25,7 +25,8 @@ export default function NavigationHeader(props: NavigationHeaderProps): JSX.Elem
 		menuButtonWidth,
 	} = useNavigationBarInfo()
 
-	const { stackLength } = usePageInfo()
+	const { stackLength, route } = usePageInfo()
+	const isDetail = route?.replace(/^\//, '').startsWith('football/')
 
 	const handleBack = () => {
 		Router.navigateBack()
@@ -69,7 +70,7 @@ export default function NavigationHeader(props: NavigationHeaderProps): JSX.Elem
 					className='nav-header-content-left'
 					style={iconBoxStyle}
 				>
-					{stackLength > 1 ? (
+					{stackLength > 1 || isDetail ? (
 						<>
 							<View
 								className='nav-header-content-left-icon-group'

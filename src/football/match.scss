@@ -1,0 +1,89 @@
+.football-match-page {
+	.match-header {
+		text-align: center;
+		background: white;
+		padding: 38px 24px;
+	}
+	.match-season {
+		font-weight: 650;
+		font-size: 32px;
+		margin-bottom: 14px;
+	}
+	.match-meta {
+		color: #60746d;
+		font-size: 24px;
+		line-height: 1.55;
+	}
+	.event-line {
+		display: flex;
+		align-items: baseline;
+		line-height: 1.6;
+		font-size: 26px;
+		padding: 12px 0;
+		color: #324c42;
+		overflow-wrap: anywhere;
+	}
+	.minute {
+		flex-shrink: 0;
+		width: 74px;
+		color: #08765b;
+		font-weight: 650;
+	}
+	.running-score {
+		flex-shrink: 0;
+		text-align: center;
+		width: 74px;
+		font-weight: 650;
+		background: #edf5f1;
+		border-radius: 10px;
+		color: #183e33;
+		margin-right: 20px;
+	}
+	.event-copy {
+		flex: 1;
+	}
+	.team-switch {
+		display: flex;
+		background: #eef3f1;
+		border-radius: 18px;
+		padding: 6px;
+		margin-bottom: 16px;
+	}
+	.team-choice {
+		border-radius: 14px;
+		flex: 1;
+		text-align: center;
+		padding: 16px 6px;
+		cursor: pointer;
+		color: #5d746a;
+		font-weight: 600;
+	}
+	.team-choice.active {
+		background: #09654f;
+		color: white;
+	}
+	.roster-row {
+		display: flex;
+		align-items: center;
+		padding: 20px 0;
+		cursor: pointer;
+	}
+	.roster-row + .roster-row {
+		border-top: 1px solid #edf1ef;
+	}
+	.roster-name {
+		flex: 1;
+		margin: 0 16px;
+		font-weight: 550;
+		font-size: 27px;
+		overflow-wrap: anywhere;
+	}
+	.roster-role {
+		color: #6a7b75;
+		font-size: 23px;
+		max-width: 32%;
+	}
+	.arrow-right {
+		color: #8a9e95;
+	}
+}
