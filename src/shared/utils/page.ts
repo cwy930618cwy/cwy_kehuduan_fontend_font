@@ -7,6 +7,7 @@ class Pages {
 			auth: 'login/index',
 			match: 'football/match',
 			player: 'football/player',
+			chat: 'chat/index',
 		}
 	}
 

@@ -150,6 +150,13 @@ const Index = (): JSX.Element => {
 					</View>
 				) : null}
 			</View>
+			<View
+				className='index-chat-entry'
+				onClick={() => Router.navigateTo({ url: '/' + Page.getRoutes().chat })}
+			>
+				<Text>一句话查货</Text>
+				<View className='arrow-right' />
+			</View>
 			<View className='index-content'>
 				{failed ? (
 					<Button
